@@ -1,5 +1,6 @@
 from typing import List, Tuple
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as EC
@@ -45,6 +46,7 @@ class BasePage:
     @retry_on_exception(retries=2, delay=0.3)
     def click(self, locator: Tuple[str, str]) -> None:
         el = self.wait.until(EC.element_to_be_clickable(locator))
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", el)
         try:
             el.click()
         except Exception:
@@ -53,8 +55,10 @@ class BasePage:
     @retry_on_exception(retries=2, delay=0.3)
     def type_text(self, locator: Tuple[str, str], value: str, clear: bool = True) -> None:
         el = self.find_visible(locator)
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", el)
         if clear:
-            el.clear()
+            el.send_keys(Keys.CONTROL, "a")
+            el.send_keys(Keys.BACKSPACE)
         if value:
             el.send_keys(value)
 

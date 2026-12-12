@@ -44,4 +44,9 @@ class RegisterPage(BasePage):
         self.type_text(self.CONFIRM_PASSWORD_INPUT, confirm_password)
 
     def submit(self) -> None:
-        self.click(self.SUBMIT_BTN)
+        btn = self.find_visible(self.SUBMIT_BTN)
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", btn)
+        try:
+            btn.click()
+        except Exception:
+            btn.submit()
