@@ -75,6 +75,8 @@ jobs:
       - name: "Stage 5a: Configure GitHub Pages"
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: "Stage 5b: Upload Pages Artifact"
         if: github.event_name != 'pull_request'
@@ -89,6 +91,7 @@ jobs:
 
       - name: "Resolve Live BASE_URL"
         id: resolve_url
+        if: always()
         run: |
           DEFAULT_URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
           DEPLOYED_URL="${{ steps.deployment.outputs.page_url }}"
