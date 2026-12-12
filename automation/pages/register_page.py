@@ -45,8 +45,4 @@ class RegisterPage(BasePage):
 
     def submit(self) -> None:
         btn = self.find_visible(self.SUBMIT_BTN)
-        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", btn)
-        try:
-            btn.click()
-        except Exception:
-            btn.submit()
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'}); arguments[0].click();", btn)

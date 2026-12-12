@@ -127,6 +127,7 @@ jobs:
       # Stage 8: Run Selenium E2E Tests
       - name: "Stage 8: Execute 470 Selenium E2E Tests Against LIVE Deployment"
         id: selenium
+        timeout-minutes: 10
         continue-on-error: true
         env:
           BASE_URL: ${{ steps.resolve_url.outputs.base_url }}
