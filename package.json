@@ -1,0 +1,26 @@
+{
+  "name": "pathoai-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PathoAI - Clinical AI Decision-Support Platform",
+  "scripts": {
+    "predev": "npx kill-port 3000 5000 8000 || true",
+    "predev:all": "npx kill-port 3000 5000 8000 || true",
+    "dev:all": "concurrently -k --pad-prefix -c \"cyan.bold,green.bold,magenta.bold\" -n \"BACKEND,WEB,AI_SERVICE\" \"npm run dev:backend\" \"npm run dev:web\" \"npm run dev:ai\"",
+    "dev": "npm run dev:all",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:web": "npm run dev --prefix web",
+    "dev:ai": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-ai.ps1",
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix web && python -m pip install -r ai_service/requirements.txt",
+    "build": "npm run build --prefix web && npm run build --prefix backend",
+    "build:web": "npm run build --prefix web",
+    "build:backend": "npm run build --prefix backend",
+    "build:mobile": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_apk.ps1",
+    "test": "npm run test --prefix backend",
+    "test:backend": "npm run test --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.5",
+    "kill-port": "^2.0.1"
+  }
+}

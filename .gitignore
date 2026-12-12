@@ -1,0 +1,38 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+mobile/local.properties
+*.jks
+*.keystore
+
+# Dependencies & Virtual Environments
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Build Outputs & Artifacts
+dist/
+build/
+mobile/build/
+mobile/app/build/
+mobile/.gradle/
+mobile/.kotlin/
+mobile/.idea/
+*.apk
+*.aab
+
+# Runtime Uploads & Local Fallback Store
+backend/uploads/*
+backend/data/clinical_store.json
+
+# Test execution outputs (uploaded as CI artifacts)
+Test Results/
+automation/logs/*.log
+automation/screenshots/*.png
+automation/reports/execution-history.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
