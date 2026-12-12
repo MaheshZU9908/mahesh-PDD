@@ -15,7 +15,10 @@ class OnboardingPage(BasePage):
     def open_onboarding(self) -> None:
         self.open("login")
         self.reset_client_state()
-        self.open("login")
+        self.driver.refresh()
+        self.wait_for_app_ready()
+        if "#/login" not in self.current_url():
+            self.open("login")
 
     def click_next(self) -> None:
         self.click(self.NEXT_BTN)

@@ -35,7 +35,8 @@ class LoginPage(BasePage):
         self.click(self.EYE_TOGGLE)
 
     def open_server_config(self) -> None:
-        self.click(self.SERVER_CFG_BTN)
+        if not self.find_all(self.SERVER_URL_INPUT):
+            self.click(self.SERVER_CFG_BTN)
 
     def save_server_url(self, url: str) -> None:
         if not self.find_all(self.SERVER_URL_INPUT):

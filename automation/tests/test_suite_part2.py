@@ -293,4 +293,5 @@ def test_error_handling_register_short_name_shows_zod_error(driver, tc_meta, idx
         confirm_password="Password123!",
     )
     reg.submit()
+    reg.wait.until(lambda d: "at least 2 characters" in reg.page_text())
     assert "at least 2 characters" in reg.page_text()
